@@ -1,0 +1,129 @@
+MÁY CUỘN TAG V10  /  KHE LUỒN DÂY Ở MẶT TRƯỚC
+Đơn vị mm. Mẫu lắp thử, chưa xác nhận độ bền.
+
+TRÌNH TỰ LẮP
+1. Ngắt nguồn và để máy dừng hẳn. Để trống phía puly. Đưa bạc 6900 phía
+   trong vào từ cửa bên theo trục X, lắp trục xoay và vòng chặn.
+2. Trước khi lắp bộ truyền, đưa bo từ phía puly vào theo trục X, mặt chip
+   hướng về nam châm. Đặt cạnh dưới lên gờ, tì cạnh trong vào cữ.
+3. Luồn bốn đầu dây rời qua khe trước rồi nối với bo. Giắc nằm trong trụ.
+   Nếu lắp vỏ, luồn dây qua khe tương ứng của vỏ trước khi gắn đầu nối ngoài.
+4. Bắt hai vít M2,5 × 8 vào hàng lỗ dưới từ bên hông. Siết đều, tránh làm
+   cong bo. Đo khe từ, kiểm tra tín hiệu, cố định dây rồi lắp puly và đai.
+5. Để lấy bo ra, ngắt nguồn, tháo vỏ, đai và puly lớn. Đỡ bo, tháo hai vít,
+   tách dây, rút bo qua cửa bên. Khe trước chỉ dành cho đầu dây rời.
+
+Đầu nối và dây minh họa không gian lắp. Cần hoàn thiện chống kéo dây và bố trí che
+chắn cửa hông, tránh dây hoặc ngón tay chạm bộ truyền khi vận hành.
+
+TRƯỚC KHI IN TRỤ
+• Mẫu bo giả định 23 × 23 × 1,6, tâm chip ở giữa, lỗ Ø2,7 cách nhau 19 × 19.
+  Trang ThegioiIC cho bo IC23043 chưa xác nhận khoảng cách lỗ. Đo bo thật, hai
+  lỗ dưới, vị trí chip, phần nhô của linh kiện, dây và đầu nối trước khi in.
+• In ../03-tru-va-de/Mau-thu-tru-vit-V10.stl để thử với bo thật. Kích thước mẫu
+  21 × 33,5 × 30. Đây là phần cắt từ trụ, chỉ dùng thử độ vừa và vị trí lỗ.
+  Các mặt nhựa in phải được làm sạch và kiểm tra độ phẳng sau khi bỏ đỡ.
+• Hai lỗ mồi Ø2,1 sâu 8. Tạo ren M2,5 trước khi lắp. Kiểm tra trên mẫu nhỏ
+  để bảo đảm ren đủ sâu cho 6,4 chiều dài vít đi vào trụ, tránh vít chạm đáy.
+  Tùy vật liệu và sai số in, cân nhắc hiệu chỉnh đường kính mồi trên mẫu.
+  Đầu vít giả định Ø4,5 cao 2,5, lục giác chìm 2. Kiểm tra đầu vít thực không
+  chạm đường mạch. STEP thể hiện đường bao giản lược của ren.
+• Khi ráp máy lần đầu, lắp bạc xoay 6900 phía trong qua cửa bên trước khi
+  đưa trục cần và bo vào. Ráp vỏ sau khi đã thử lắp, giữ cả hai lỗ Ø8 thẳng
+  với hai tâm vít. Dùng trụ và vỏ V10 đi cùng nhau.
+
+KÍCH THƯỚC LẮP
+• Trụ chống in liền ở góc trước phía puly, không cần thêm bu lông.
+  Thân trụ rộng 5 theo trục X, sâu 10 theo Y, cao 27 theo Z. Mép ngoài
+  nằm cùng mặt với hông trụ chính. Hai gân vát 3 × 3 hướng về sau.
+• Gân ngang dày 10 phía trên cửa lắp bo. Đáy rãnh chữ U cao 139, mép trên
+  cửa bo cao 129, bệ dưới cao 102 tính từ mặt dưới tấm đế. Tâm trục cao 153.
+  Khoảng hở danh nghĩa tới đoạn Ø12 là 8 và khi luồn bậc Ø15 là 6,5.
+• Thân chính 60 × 64 × 180. Vách trước dày 5, nối với trụ chống và bệ.
+  Khe 4 × 12 có hai đầu R2, tâm X = 17,35 và Z = 115 trong hệ tọa độ STEP.
+  Bốn dây minh họa Ø1,4 xếp dọc, cách tâm 2,5. Khe trên vỏ tùy chọn 6 × 14
+  có cùng tâm. Kiểm tra dây thực tế, làm nhẵn cạnh khe và bố trí giữ dây.
+  Cửa bên rộng 37 ở giữa, còn 34 ở hai đầu, cao 27. Đưa bạc và bo qua cửa bên.
+• Tâm hai vít cách nhau 19. Tọa độ tính từ mặt trước trụ theo chiều sâu lần
+  lượt là 22,5 và 41,5. Cao 100,5 từ chân trụ, tương đương 105,5 từ mặt dưới đế.
+  Vách dày 3 phía puly đã được bỏ. Hai lỗ Ø8 chỉ còn trên vỏ ngoài tùy chọn.
+• Cạnh dưới bo cao 103,5 từ mặt dưới đế. Tâm chip cao 115, trên trục cần.
+  Khoảng cách từ mặt IC đến mặt nam châm danh nghĩa 1,5. Đo thực tế trước khi chạy.
+
+XEM MÔ PHỎNG
+Mở May-cuon-V10-Thao-vo.html trong Chrome hoặc Edge. Trong mục “Trụ và bo”, chọn
+“Khe dây” để ẩn vỏ, puly và dây đai, chọn “Mặt trước” để xem bó dây
+và “Phía puly” để xem cửa bên. Kéo thanh trượt hoặc bấm mô phỏng.
+Màu cam trong phần gá bo chỉ phần in liền trụ. Vít được minh họa tách rời khi
+đang xem phần gá, không cần tháo các chi tiết khác như phần ẩn trong hình.
+Video dài 20 giây. Giây thứ 4 xem lắp bo, giây thứ 8 xem luồn dây và giây thứ 12 xem
+khe trước. ../03-tru-va-de/Can-canh-tru-V10.png là hình tham khảo. STEP tổng lắp ở góc cần 23°.
+Tệp May-cuon-V10-Thao-vo.step thể hiện máy khi tháo vỏ.
+Trong CAD có bản May-cuon-V10-AS5600.step kèm vỏ ngoài.
+Mục “Toàn máy” có điều khiển góc và mô phỏng cuộn. Tệp không điều khiển máy thật.
+
+BỐ TRÍ ĐỀ XUẤT
+• Tâm trục chính cao 153. Giữ trục dài 237, tán M15 × 1,5, hai đĩa Ø170 và lỗ lõi Ø60.
+  Giả định lõi rộng 100, ngoài Ø66, giấy rộng 96. Step 42 cốt Ø5, truyền đai tròn 1:3.
+• Tâm xoay cần nằm ngay dưới tâm trục cuộn 38. Cao 115 so với mặt dưới đế.
+  Tay cần dài 78 giữa hai tâm. Con lăn tự quay Ø22 × 112, cốt Ø8, hai bạc 688ZZ 8 × 16 × 5.
+  Trục xoay cần Ø10 dự kiến lắp hai bạc 6900ZZ 10 × 22 × 6. Trục xoay cùng tay cần.
+  Đầu con lăn ngoài để trống, luồn giấy từ bên đó và cho giấy đi dưới con lăn.
+• Tấm thép 250 × 150 × 5. Gốc nhìn từ trên ở góc giao giữa phía đầu ren và cạnh đón giấy.
+  X tăng về phía puly, Y tăng từ mép đón giấy vào trong. DXF chỉ chứa biên và lỗ xuyên.
+  4 lỗ Ø6,6 cũ cho chân trụ tại X bằng 200 và 240, Y bằng 53 và 97, miệng côn Ø13,7.
+  Khoét côn 90° từ dưới theo vít thực. Các lỗ M4 dùng cho gối rời ở bản cũ không còn cần.
+• Thân vỏ rộng 90 thay cho 124, đo theo hướng giấy chạy, không tính công tắc.
+  Vỏ nhô 24,5 khỏi mép tấm về phía puly. Vỏ chia hai nửa, một nửa cao 93,85 và một nửa
+  cao 98,85. Hình dáng công tắc, đèn và khe gió để tham khảo. Chưa thiết kế khóa ghép vỏ,
+  gá điện hoàn chỉnh và đi dây. Các tệp STL dùng để thử hình dạng và khoảng hở.
+• Mỗi STL nằm trong khối 180 × 180 × 180 theo hình học danh nghĩa. Trụ chạm giới hạn cao 180.
+  Cần kiểm tra hướng, đỡ phần nhô, độ bám, vùng in khả dụng và cắt lớp theo cấu hình thực.
+
+GÁ TỪ VÀ ĐỌC GÓC
+• Gắn một nam châm từ hóa theo đường kính vào đầu trục xoay tay cần. Dự kiến Ø6 × 3,
+  hốc Ø6,1 sâu 3. Chọn vật liệu giữ nam châm ít ảnh hưởng từ trường và kiểm tra lực giữ.
+  Căn tâm chip trùng đường tâm trục. Dùng miếng chêm để thử khe 1,5 giữa mặt nam châm
+  và mặt nhựa IC. Xác nhận bằng chỉ báo từ trường và giá trị AGC suốt hành trình.
+• Bo giữ cố định. Kích thước bo 23 × 23, dày 1,6, lỗ Ø2,7 bố trí 19 × 19 chỉ là giả định.
+  Đo bo thật, cả độ lệch tâm chip, vị trí dây và độ nhô linh kiện trước khi làm gối.
+  Kiểm tra cảm biến khi Step 42 đang cấp điện và ở nhiều tốc độ.
+• Dùng dữ liệu I²C 12 bit, 4096 bước/vòng. 1 bước xấp xỉ 0,088° là độ phân giải danh định.
+  Ghi giá trị tại hai mốc góc đã đo. Tính chênh lệch có dấu qua điểm 4095 về 0, kiểm tra chiều tăng.
+  Hiệu chuẩn theo hai góc mốc đo thật. Trong HTML, mốc 0° là khi tay chỉ thẳng xuống.
+• Mô phỏng từ 5° tới 41°. Ngưỡng mô phỏng chạy 10° và dừng 36°. Ban đầu chờ giấy chùng.
+  Khi đang cuộn, lệnh tốc độ giảm từ 100% tại 10° đến khoảng 20% ngay trước 36°, rồi về 0.
+  Đây là lệnh tương đối cho mô phỏng. Cần chỉnh theo tốc độ máy in, bán kính cuộn và độ trễ.
+• Với đầu cấp giấy đứng yên, cách tâm cuộn 365 theo phương ngang và cao hơn 12,
+  cuộn mẫu Ø108 có thể thu khoảng 58,9 mm theo chiều tem ngoài và 26,1 mm theo chiều
+  tem trong giữa hai ngưỡng. Kết quả phụ thuộc vào vị trí máy cấp giấy và đường kính cuộn.
+  Cần kiểm tra quãng chạy thêm khi dừng ở cả hai chiều. Không đảo chiều đột ngột.
+• Khi mất tín hiệu I²C, từ trường ngoài giới hạn, góc bất thường hoặc không thấy cần nâng
+  trong thời gian cho phép, cần dừng, báo lỗi và kiểm tra trước khi chạy lại. Cần đè cũng
+  có thể hạ khi giấy đứt. Bổ sung phát hiện đứt giấy, che chắn và dừng khẩn độc lập.
+
+KIỂM TRA
+Đã đọc lại STEP, kiểm tra lưới 7 STL và hình học chuyển động ở 37 góc cách nhau 1°.
+Khe từ mặt nam châm tới mặt vỏ chip là 1,5 mm trên mô hình.
+Khoảng hở nhỏ nhất ghi nhận khi quét từng độ giữa cần và vai trục là 14, giữa cần và vỏ là
+1,5, giữa con lăn và mặt trên đế là 21,30, giữa con lăn và đĩa khoảng 13,55.
+Đã kiểm tra đường đưa bo qua cửa bên, luồn dây rời qua khe, lắp bạc phía trong và
+đường đưa cả hai vít kèm dụng cụ đường kính 5 từ phía puly. Khoảng hở danh nghĩa
+tới puly lớn 8,44 và tới dây đai 8,51 trong bố trí mẫu. Trên trụ, khe nhỏ nhất
+tới thân dụng cụ là 1. Kiểm tra lại trong điều kiện in, điều chỉnh đai và lắp thực tế.
+Không còn cữ cơ khí. Hãy kiểm tra và xử lý nguy cơ văng quá hành trình, rơi cần khi mất
+giấy hoặc mất điện trước khi chạy máy. Hai ngưỡng phần mềm không giữ được tay cần khi mất điện.
+Các số trên chưa trừ sai số gia công hoặc biến dạng dưới tải. Chưa in, lắp hay thử tải thật.
+Cần hoàn thiện chặn dọc trục, liên kết tay cần, khóa núm, chống tự tháo tán khi đổi chiều,
+dung sai lắp bạc, kiểm tra vai tì và độ võng cốt lăn một phía. Xác nhận giới hạn hành trình,
+lực đè và quán tính trước khi gia công hàng loạt. Trục và tán dùng hình bao ren danh nghĩa.
+
+THAM KHẢO
+https://www.ebay.com/itm/224862827233
+https://www.godexintl.com/product/T10_T20_T30?locale=en
+https://www.thegioiic.com/as5600-mach-cam-bien-tu-truong-goc-quay
+https://look.ams-osram.com/m/3ac60b27c91075b5/original/AS5600-FS000133-2-00.pdf
+https://www.mouser.com/datasheet/2/588/AMS_AS5600_Datasheet_EN_v1-372293.pdf#page=33
+https://iskbearing.com/product-details/688zz
+https://iskbearing.com/product-details/6900zz
+

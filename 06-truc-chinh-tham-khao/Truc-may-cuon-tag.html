@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Trục máy cuộn tag</title>
+<style>
+:root{--navy:#142c43;--sub:#496074;--line:#d7e0e8;--blue:#095ba6;--teal:#007771;--lite:#eaf5ff;--focus:#1470be;--paper:#fff;--back:#f1f5f9;--bad:#b52228}
+*{box-sizing:border-box}
+body{margin:0;color:var(--navy);background:var(--back);font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:1px solid #bdcbd9;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;white-space:nowrap;transition:background .15s,border-color .15s}
+button:hover{background:#eff7ff;border-color:#7598b5}
+button:active{background:#dceeff}
+button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button.primary:hover{background:#064883}
+button:disabled{opacity:.5;cursor:not-allowed}
+.ico{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,1.72vw,28px);font-weight:650;letter-spacing:-.65px;line-height:1.25}
+h2{font-size:17px;letter-spacing:-.28px;font-weight:650;display:flex;align-items:center;gap:9px}
+h2 .ico{color:var(--blue);width:21px;height:21px}
+header{border-bottom:1px solid var(--line);background:white}
+.wrap{width:min(1540px,95.6%);margin:auto}
+header .wrap,.brand,nav,.head,.tools,.sum,.intro,footer,.option,.flex{display:flex;align-items:center}
+header .wrap{min-height:84px;justify-content:space-between;gap:16px}
+.brand{gap:14px}
+.mark{display:block;border-radius:11px;background:var(--navy);color:white;width:48px;height:48px;padding:5px}
+nav{gap:10px}
+main{padding:22px 0 16px}
+.intro{gap:9px;color:var(--sub);font-size:14px;margin-bottom:17px}
+.intro .ico{color:var(--blue);width:18px}
+.intro strong{font-weight:650;color:var(--navy)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(368px,30vw,442px);gap:20px;align-items:stretch}
+.drawing,.editor{background:white;box-shadow:0 2px 5px #18354d05;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.drawing{display:grid;grid-template-rows: minmax(260px, .93fr) minmax(325px,1.07fr)}
+.head{justify-content:space-between;gap:10px;padding:0 21px;min-height:59px;position:relative;z-index:1}
+.tools{gap:10px;font-size:13px;font-weight:500;color:var(--sub)}
+.tools input{width:110px;height:44px;margin:0;cursor:pointer;accent-color:var(--blue);padding:0}
+#angleText{min-width:32px;text-align:right;color:var(--navy);font-size:14px}
+#iso{display:flex;flex-direction:column;background:linear-gradient(#fff 30%,#f7fafd 100%);min-height:262px}
+#sceneBox{position:relative;flex:1;min-height:160px;margin:0 1.3%}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.summary{display:flex;justify-content:center;align-items:center;gap:clamp(15px,2.2vw,45px);padding:14px 12px 19px;color:var(--sub);font-size:14px}
+.summary strong{padding-left:6px;font-size:17px;font-weight:650;color:var(--navy);white-space:nowrap}
+.summary span+span{border-left:1px solid #c9d5df;padding-left:clamp(15px,2.2vw,45px)}
+#orth{border-top:1px solid var(--line);display:flex;flex-direction:column}
+#diagram{flex:1;display:flex;align-items:center;min-height:200px;margin:0 12px;background-image:radial-gradient(#adc3d552 .75px,transparent .85px);background-size:17px 17px;background-position:center}
+#diagram svg{width:100%;height:auto;display:block;overflow:visible}
+[data-pick]{cursor:pointer;outline-offset:0}
+[data-pick]:focus-visible{outline:2px solid var(--blue)}
+.caption{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--sub);font-size:13.5px;padding:16px 12px 20px;text-align:center}
+.caption .ico{width:16px}
+.link{padding:0 6px;color:var(--blue);border:none;background:transparent;gap:7px;font-size:14px}
+.link .ico{width:17px}
+.editor{display:flex;flex-direction:column}
+.editor .head{border-bottom:1px solid var(--line);padding-right:14px}
+.table{flex:1;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(118px,1.42fr) minmax(85px,1fr) minmax(79px,1fr);gap:12px;align-items:center;margin:0;padding:7px 19px;flex:1;position:relative;min-height:59px}
+.row+.row{border-top:1px solid #e7ecf2}
+.row.legend{min-height:42px;font-size:13px;color:var(--sub);font-weight:600;background:#f7f9fc;flex:0;white-space:nowrap}
+.legend span:not(:first-child){text-align:center}
+.name{display:flex;align-items:center;gap:10px;font-weight:550;font-size:14.5px;white-space:nowrap}
+.idx{font-size:12px;font-weight:600;color:#586f82;letter-spacing:.2px}
+.entry{display:flex;align-items:center;position:relative}
+.entry>b{font-weight:500;color:#537189;font-size:15px;position:absolute;left:11px;pointer-events:none}
+.entry input{font-size:16px;line-height:1.2;font-weight:550;width:100%;min-width:0;border:1px solid #adbdcb;box-shadow:0 1px 1px #102c4210;border-radius:7px;background:white;color:#122a41;height:44px;text-align:right;padding:0 11px 1px 5px;transition:border-color .15s,box-shadow .15s}
+.entry input:hover{border-color:#5789af}
+.entry.d input{padding-left:23px}
+.entry input:focus{border-color:var(--focus);box-shadow:0 0 0 3px #1670bd26;outline:none}
+.entry input[aria-invalid=true]{border-color:var(--bad);background:#fff5f5;box-shadow:0 0 0 2px #b522281f}
+.row.on{background:var(--lite);box-shadow:inset 3px 0 var(--blue)}
+.row.on .name,.row.on .idx{color:#065298}
+.options{border-top:1px solid var(--line);padding:12px 19px 16px;background:#fbfcfe}
+.option{justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.option+.option{margin-top:7px}.option .entry{width:27%;min-width:88px}
+.options p{margin-top:7px;font-size:13px;line-height:1.45;color:var(--sub)}
+#err{font-size:14px;background:#fff4f2;padding:9px 19px;color:var(--bad);border-top:1px solid #efd0ca}
+footer{justify-content:space-between;gap:16px;font-size:13px;color:var(--sub);padding:14px 0 0}
+footer .flex{gap:7px}
+footer .ico{width:16px}
+#snack{position:fixed;top:15px;pointer-events:none;left:50%;transform:translate(-50%,0);border-radius:9px;background:#163450;color:#fff;padding:12px 20px;z-index:9;max-width:92vw;text-align:center;box-shadow:0 5px 25px #18354d28}
+[hidden],.printOnly{display:none!important}
+@media(min-width:1550px){.drawing{min-height:705px}.row{padding-left:22px;padding-right:22px;gap:16px}.name{font-size:16px}}
+@media(max-width:1150px){.wrap{width:96%}.grid{gap:14px;grid-template-columns:minmax(0,1fr) 360px}.row{padding:7px 15px;gap:10px}.head{padding:0 16px}.tools{gap:6px}.tools input{width:88px}.drawing{grid-template-rows:.91fr 1.09fr}.summary{font-size:13px}.summary strong{font-size:16px}.options{padding:12px 15px}.name{gap:8px}}
+@media(max-width:960px){.grid{grid-template-columns:1fr;gap:16px}.wrap{width:94%}.drawing{display:flex;flex-direction:column}.editor{order:1}.row{grid-template-columns:1.2fr 1fr 1fr;gap:14px}#iso{min-height:245px}#diagram{margin:0 9px}.head{min-height:54px}.summary{padding:10px 10px 15px}.caption{padding:10px 12px 15px}.options .entry{width:30%}.intro{align-items:flex-start;font-size:14px;margin-bottom:14px}.intro .ico{margin-top:2px}nav{gap:7px}button{padding:0 11px;gap:7px}.brand{gap:10px}.mark{width:41px;height:41px}main{padding-top:14px}}
+@media(max-width:745px){header .wrap{padding:14px 0;flex-direction:column;align-items:stretch;gap:13px}nav{display:grid;grid-template-columns:1fr 1fr 1.15fr}button{padding:0 9px;font-size:13px}.mark{width:36px;height:36px;border-radius:8px}.intro{font-size:13px}footer{align-items:flex-start;flex-direction:column;gap:8px}#diagram{min-height:155px}.caption{font-size:13px}#sceneBox{min-height:116px}#iso{min-height:212px}}
+@media(max-width:525px){.tools label{display:none}.tools input{width:84px}.head{padding:0 12px}.brand{gap:9px}h1{font-size:21px}h2{font-size:16px;gap:7px}nav button{padding:0 5px;font-size:13px;gap:5px}.ico{width:16px;height:16px}.summary{gap:15px;font-size:12.5px}.summary span{display:flex;align-items:center;flex-direction:column;flex:1}.summary span+span{padding-left:0}.summary strong{padding:0}.caption{font-size:12.5px;padding:7px 10px 12px}.row{padding:7px 12px;gap:9px;grid-template-columns:minmax(107px,1.35fr) minmax(73px,1fr) minmax(70px,1fr)}.entry input{padding-right:7px}.entry>b{left:7px}.entry.d input{padding-left:20px}.name{font-size:14px;gap:6px}.row.legend{font-size:12.5px}.options{padding:12px}.link{font-size:13px}#diagram{min-height:118px;margin:0 5px}.intro{gap:6px}.editor .head{padding-right:8px}.head .ico{width:17px}.editor{scroll-margin-top:10px}#iso{min-height:202px}#sceneBox{min-height:90px}}
+@media(max-width:365px){.row{padding:6px 8px;gap:6px}.entry input{font-size:15px}.idx{display:none}.row.legend{font-size:12px}nav button .ico{display:none}.caption .ico{display:none}.tools input{width:60px}}
+@media(min-width:961px) and (max-height:830px){
+ header .wrap{min-height:66px}.mark{width:40px;height:40px}.head{min-height:48px}
+ main{padding:12px 0 8px}.intro{margin-bottom:11px}.row{min-height:52px;padding-top:4px;padding-bottom:4px}.row.legend{min-height:34px}
+ .options{padding-top:8px;padding-bottom:10px}.options p{margin-top:3px}.summary{padding:9px 12px 13px}
+ .caption{padding:7px 12px 12px}footer{padding-top:9px}#sceneBox{min-height:140px}#iso{min-height:225px}
+ .drawing{min-height:0;grid-template-rows:minmax(242px,.91fr) minmax(290px,1.09fr)}#diagram svg{max-height:249px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+body{background:white;color:#162e41;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.noPrint,header,main,#snack{display:none!important}.printOnly{display:block!important}
+#printout{width:100%;border-top:2px solid #183b54}#printout h1{font-size:19pt;margin:3mm 0}#printout .flex{justify-content:space-between;gap:6mm}
+#printout img{display:block;height:49mm;width:auto;max-width:100%;object-fit:contain;margin:0 auto}
+#psvg svg{height:72mm;width:100%;display:block}
+#printout table{width:100%;border-collapse:collapse;text-align:center;margin:2mm 0 4mm}#printout th,#printout td{border:1px solid #8fa5b8;padding:1.3mm 1.8mm;font-size:10pt}#printout th{background:#edf4f8}#printout p{font-size:9.5pt;margin:1mm 0;line-height:1.3}
+}
+</style>
+</head>
+<body>
+<svg class="noPrint" width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="ic-save" viewBox="0 0 24 24"><path d="M3 15v4a2 2 0 002 2h14a2 2 0 002-2v-4M12 3v13m-5-5 5 5 5-5"/></symbol>
+<symbol id="ic-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H4a2 2 0 01-2-2v-4a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2h-2M6 14h12v7H6zM17.5 11.5h1"/></symbol>
+<symbol id="ic-dxf" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H4V3zm9 0v6h6M8 17l3-5 4 5z"/></symbol>
+<symbol id="ic-cube" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="ic-plan" viewBox="0 0 24 24"><path d="M2 8h6V4h6v4h8v5h-8v3H8v-3H2zM2 18v4m20-4v4M2 20h20"/></symbol>
+<symbol id="ic-edit" viewBox="0 0 24 24"><path d="M3 5h6m4 0h8M3 12h12m4 0h2M3 19h3m4 0h11"/><circle cx="11" cy="5" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="19" r="2"/></symbol>
+<symbol id="ic-reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 119 10 9 9 0 01-7-3.4"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="ic-pointer" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2 6 6-3 3-6-6-1.5 6z"/></symbol>
+</defs></svg>
+<header><div class="wrap"><div class="brand">
+<svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-32 22 22)"><path fill="currentColor" d="M2 18h12v-6h7v6h7v2h5v-3h9v10h-9v-3h-5v2h-7v6h-7v-6H2z"/><path stroke="#142c43" stroke-width="1.4" d="m4 17 2 10m1-10 2 10m1-10 2 10M21 18v8"/></g></svg>
+<h1>Trục máy cuộn tag</h1></div>
+<nav aria-label="Tải và in bản vẽ">
+<button id="print"><svg class="ico"><use href="#ic-print"/></svg>In / PDF</button>
+<button id="dxf"><svg class="ico"><use href="#ic-dxf"/></svg>Xuất DXF</button>
+<button class="primary" id="save"><svg class="ico"><use href="#ic-save"/></svg>Lưu HTML</button>
+</nav></div></header>
+<main class="wrap">
+<div class="intro"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg><p><strong>Bản phác thảo.</strong> Chiều dài côn mặc định là 1,75 mm theo phương dọc trục. Cần xác nhận chiều dài côn và bước ren trước khi gia công.</p></div>
+<div class="grid">
+<section class="drawing" aria-label="Bản vẽ trục">
+<section id="iso"><div class="head"><h2><svg class="ico"><use href="#ic-cube"/></svg>Phối cảnh</h2>
+<div class="tools"><label for="angle">Góc nhìn</label><input id="angle" aria-label="Góc nhìn phối cảnh" type="range" min="-55" max="55" step="1" value="25"><output for="angle" id="angleText">25°</output></div></div>
+<div id="sceneBox"><canvas id="scene" role="img" aria-label="Hình trục được dựng từ các kích thước đã nhập"></canvas></div>
+<div class="summary" aria-live="polite"><span>Tổng chiều dài <strong id="length"></strong></span><span>Đường kính lớn nhất <strong id="max"></strong></span></div>
+</section>
+<section id="orth"><div class="head"><h2><svg class="ico"><use href="#ic-plan"/></svg>Hình chiếu đứng</h2>
+<button id="svg" class="link"><svg class="ico"><use href="#ic-save"/></svg>Tải SVG</button></div>
+<div id="diagram"></div>
+<div class="caption"><svg class="ico"><use href="#ic-pointer"/></svg>Chọn số đo trên hình để sửa trong bảng.</div>
+</section></section>
+<section class="editor" aria-labelledby="spec"><div class="head"><h2 id="spec"><svg class="ico"><use href="#ic-edit"/></svg>Kích thước (mm)</h2>
+<button class="link" id="reset"><svg class="ico"><use href="#ic-reset"/></svg>Về mẫu</button></div>
+<div class="table" id="rows"><div class="row legend"><span>Đoạn trục</span><span>Đường kính</span><span>Chiều dài</span></div></div>
+<div class="options"><div class="option"><label for="taper">Dài mỗi côn ở cổ trục (05)</label><span class="entry"><input id="taper" inputmode="decimal" autocomplete="off" aria-describedby="tHelp err"></span></div>
+<div class="option"><label for="pulley">Dài côn đầu puly (07)</label><span class="entry"><input id="pulley" inputmode="decimal" autocomplete="off" aria-describedby="tHelp err"></span></div>
+<p id="tHelp">Hai côn ở cổ trục tính trong đoạn 05. Côn đầu puly tính trong đoạn 07. Nhập 0 để tạo vai vuông.</p></div>
+<div id="err" role="alert" hidden></div>
+</section>
+</div>
+<footer><span class="flex"><svg class="ico"><use href="#ic-save"/></svg>Chọn “Lưu HTML” để tải bản có số đo mới và mở lại khi cần.</span><span id="boundary"></span></footer>
+</main>
+<section class="printOnly" id="printout"></section>
+<div id="snack" role="status" hidden></div>
+<noscript>Hãy mở tệp HTML bằng trình duyệt có bật JavaScript để chỉnh kích thước.</noscript>
+<script type="application/json" id="seed">{"d":[15,15,20,15,12,15,12],"l":[40,100,17,9,42,9,20],"t":1.75,"p":1.75,"a":25}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Đầu ren','Thân trục','Vai trục','Bạc đạn 1','Cổ trục','Bạc đạn 2','Lắp puly'];
+const base={d:[15,15,20,15,12,15,12],l:[40,100,17,9,42,9,20],t:1.75,p:1.75,a:25};
+function pulleyLength(m){return m.d[5]===m.d[6]?0:m.p}
+function edgeRadius(m,i,r){
+ if(i===0||i===7)return r[i===0?0:6];
+ if(i===4&&m.t)return r[3];
+ if(i===5&&m.t||i===6&&pulleyLength(m))return r[5];
+ return Math.max(r[i-1],r[i]);
+}
+function taperEnds(m){
+ const x=positions(m),ends=[];
+ if(m.t && m.d[3]!==m.d[4])ends.push([x[4]+m.t,m.d[4]/2]);
+ if(m.t && m.d[4]!==m.d[5])ends.push([x[5]-m.t,m.d[4]/2]);
+ if(pulleyLength(m))ends.push([x[6]+m.p,m.d[6]/2]);
+ return ends;
+}
+const initial=JSON.parse($('seed').textContent);
+let model=initial, selected=-1, kind='', valid=true, timer, toast;
+const fmt=n=>String(+n.toFixed(4)).replace('.',',');
+const round=n=>+n.toFixed(6);
+const total=m=>round(m.l.reduce((a,b)=>a+b,0));
+const positions=m=>m.l.reduce((acc,l)=>[...acc,round(acc.at(-1)+l)],[0]);
+const series=Array.from({length:7},(_,i)=>i);
+function profile(m){
+ const x=positions(m),r=m.d.map(n=>n/2),t=m.t;
+ const b=Math.min(r[0]*.17,m.l[0]*.15);
+ return [[0,r[0]-b],[b,r[0]],[x[1],r[0]],[x[1],r[1]],[x[2],r[1]],[x[2],r[2]],[x[3],r[2]],[x[3],r[3]],[x[4],r[3]],[x[4]+t,r[4]],[x[5]-t,r[4]],[x[5],r[5]],[x[6],r[5]],[round(x[6]+pulleyLength(m)),r[6]],[x[7],r[6]]];
+}
+function fields(i){
+ const form=k=>'<span class="entry '+k+'">'+(k==='d'?'<b aria-hidden="true">'+(i?'Ø':'M')+'</b>':'')+'<input type="text" inputmode="decimal" id="'+k+i+'" autocomplete="off" spellcheck="false" aria-describedby="err" aria-label="'+(k==='d'?(i?'Đường kính':'Cỡ ren M'):'Chiều dài')+' '+names[i].toLowerCase()+', mm"></span>';
+ return '<div class="row" id="row'+i+'"><span class="name"><span class="idx">0'+(i+1)+'</span>'+names[i]+'</span>'+form('d')+form('l')+'</div>';
+}
+$('rows').insertAdjacentHTML('beforeend',series.map(fields).join(''));
+const ctrl=[...document.querySelectorAll('.entry input')];
+function showValue(m){
+ for(let i of series) for(let k of ['l','d']) $(k+i).value=fmt(m[k][i]);
+ $('taper').value=fmt(m.t);$('pulley').value=fmt(m.p);$('angle').value=m.a;
+}
+function validate(){
+ const tmp={l:[],d:[],a:Number($('angle').value)};
+ let msg='';
+ for(let el of ctrl){
+   let raw=el.value.trim().replace(',','.'),n=Number(raw),t=el.id==='taper'||el.id==='pulley',k=el.id[0],i=Number(el.id[1]);
+   let err=!/^(?:[0-9]+(?:[.][0-9]{0,4})?|[.][0-9]{1,4})$/.test(raw)||!Number.isFinite(n)||n>9999||(t?n<0:n<=0);
+   if(err&&!msg)msg=(t?'Đoạn côn':names[i]+' · '+(k==='l'?'Chiều dài':'Đường kính'))+' cần '+(t?'từ 0 đến 9999 mm':'lớn hơn 0 và không quá 9999 mm')+', tối đa 4 chữ số thập phân.';
+   el.setAttribute('aria-invalid',String(err));
+   if(t)tmp[k]=n;else tmp[k][i]=n;
+ }
+ if(!msg && round(2*tmp.t)>=tmp.l[4]){
+  $('taper').setAttribute('aria-invalid','true');$('l4').setAttribute('aria-invalid','true');
+  msg='Mỗi đoạn côn cần ngắn hơn nửa cổ trục ('+String(+((tmp.l[4]/2).toFixed(5))).replace('.',',')+' mm). Hãy giảm chiều dài côn hoặc tăng chiều dài đoạn 05.';
+ }
+ if(!msg && pulleyLength(tmp)>=tmp.l[6]){
+   $('pulley').setAttribute('aria-invalid','true');$('l6').setAttribute('aria-invalid','true');
+   msg='Côn đầu puly phải ngắn hơn đoạn 07 ('+fmt(tmp.l[6])+' mm) để còn phần trụ lắp puly.';
+ }
+ valid=!msg;
+ $('err').hidden=valid;$('err').textContent=msg;
+ for(let id of ['save','dxf','svg','print']) $(id).disabled=!valid;
+ if(valid){model=tmp;refresh()}
+}
+function selectPart(i,k){
+ selected=i;kind=k;
+ for(let j of series)$('row'+j).classList.toggle('on',j===i);
+ drawPlan();
+}
+function focusPart(i,k){
+ const el=$(k+i);el.focus();el.select();
+}
+function refresh(){
+ $('length').textContent=fmt(total(model))+' mm';
+ $('max').textContent=fmt(Math.max(...model.d))+' mm';
+ $('angleText').value=model.a+'°';
+ $('boundary').textContent=model.d[5]===model.d[6]?'Nét đứt giữa 06 và 07 chỉ ranh giới lắp ghép.':model.p?'Côn Ø'+fmt(model.d[5])+' → Ø'+fmt(model.d[6])+' dài '+fmt(model.p)+' mm. Phần trụ lắp puly còn '+fmt(model.l[6]-model.p)+' mm.':'Vai vuông giữa đoạn 06 và 07.';
+ drawPlan();scheduleRender();
+}
+for(let el of ctrl){
+ el.addEventListener('input',validate);
+ el.addEventListener('focus',()=>{
+    selectPart(el.id==='taper'?4:el.id==='pulley'?6:+el.id[1],el.id[0]);
+    el.select();
+ });
+ el.addEventListener('blur',()=>{
+   if(el.getAttribute('aria-invalid')==='false')el.value=fmt(Number(el.value.replace(',','.')));
+   selectPart(-1,'');
+ });
+ el.addEventListener('keydown',e=>{
+   if(e.key==='Enter'){e.preventDefault();if(valid)el.blur()}
+   if(e.key==='Escape'){el.value=fmt(el.id==='taper'?model.t:el.id==='pulley'?model.p:model[el.id[0]][+el.id[1]]);validate();el.blur()}
+   if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+    e.preventDefault();let n=Number(el.value.trim().replace(',','.'));
+    if(!Number.isFinite(n))return;
+    let delta=e.shiftKey ? 1 : e.altKey ? .01 : .1;
+    let next=round(n+delta*(e.key==='ArrowUp'?1:-1));
+    if(next>=0 && (next>0||el.id==='taper'||el.id==='pulley')&&next<=9999){el.value=fmt(next);validate();el.select()}
+   }
+ });
+}
+$('angle').oninput=()=>{model.a=+$('angle').value;$('angleText').value=model.a+'°';scheduleRender(true)};
+$('angle').onchange=()=>scheduleRender();
+$('reset').onclick=()=>{
+ if(!confirm('Trở về bản mẫu dài 237 mm? Các số đang nhập sẽ được thay thế.'))return;
+ showValue(base);validate();notify('Đã khôi phục mẫu ban đầu.');
+};
+function notify(text){
+ clearTimeout(toast);$('snack').hidden=false;$('snack').textContent=text;toast=setTimeout(()=>$('snack').hidden=true,3500);
+}
+function plan(m,mode='screen',index=-1,key=''){
+ const w=1000,h=300,x=positions(m),r=m.d.map(d=>d/2),len=total(m),mr=Math.max(...r);
+ const scale=Math.min(900/len,76/mr);
+ const x0=(w-scale*len)/2,xc=x.map(n=>x0+n*scale),cy=141;
+ const X=n=>x0+scale*n,Y=n=>cy-scale*n;
+ const ink='#132e45',blue='#075da6',muted='#516f86',hi='#006aca';
+ const live=mode==='screen',symbolic=mode==='blank',mobile=live&&$('diagram').clientWidth<570;
+ const fs=mobile?28:live&&$('diagram').clientWidth<780?22:18;
+ const f=(k,i)=>symbolic?((k==='d'&&i===0)?'M'+fmt(m.d[0]):k.toUpperCase()+(i+1)):(k==='d'?(i?'Ø':'M'):'')+fmt(m[k][i]);
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="1000" height="300" role="group" aria-label="Hình chiếu đứng và các kích thước theo milimét" font-family="Segoe UI,Arial,sans-serif" font-size="'+fs+'" fill="'+ink+'">';
+ const line=(x1,y1,x2,y2,color=ink,sw=1.7,dash='')=>'<path fill="none" stroke="'+color+'" stroke-width="'+sw+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+ const path=(p,c,b,sw=1.6)=>'<path d="M'+p.map(a=>a.join(' ')).join('L')+'" fill="'+b+'" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+sw+'"/>';
+ const text=(tx,ty,t,c,sz=fs,weight=600)=>'<text font-size="'+sz+'" text-anchor="middle" font-weight="'+weight+'" fill="'+c+'" x="'+tx+'" y="'+ty+'">'+t+'</text>';
+ const open=(k,i,title)=>live?'<g data-pick="'+k+i+'" role="button" aria-label="'+title+'" tabindex="0"><title>'+title+'</title>':'<g>';
+ const arr=(xx,yy,sign,size=9)=>path([[xx,yy],[xx+sign*size,yy-size*.27],[xx+sign*size,yy+size*.27],[xx,yy]],blue,blue,.6);
+ const profilePts=profile(m),p=profilePts.map(([u,v])=>[X(u),Y(v)]);
+ const contour=p.concat(p.slice().reverse().map(([a,b])=>[a,2*cy-b]),[p[0]]);
+ if(!live)s+='<rect width="1000" height="300" fill="white"/>';
+ s+='<defs><clipPath id="shaft-mask"><polygon points="'+contour.map(a=>a.join(',')).join(' ')+'"/></clipPath></defs>';
+ s+=path(contour,ink,'#fff',2.6);
+ if(index!==-1)s+='<rect clip-path="url(#shaft-mask)" x="'+xc[index]+'" y="40" width="'+(xc[index+1]-xc[index])+'" height="200" fill="#cfeaff"/>';
+ for(let i=1;i<7;i++){
+  const rr=edgeRadius(m,i,r),zone=i!==1&&r[i-1]===r[i];
+  s+=line(xc[i],Y(rr),xc[i],Y(-rr),zone?muted:ink,zone?1.6:2.1,zone?'7 5':'');
+ }
+ for(const [pos,rad] of taperEnds(m))s+=line(X(pos),Y(rad),X(pos),Y(-rad),ink,1.55);
+ if(key==='p'&&pulleyLength(m)){
+   s+='<rect clip-path="url(#shaft-mask)" x="'+xc[6]+'" y="40" width="'+m.p*scale+'" height="200" fill="#2792dd"/>';
+ }
+ let root=r[0]*.83;
+ for(let v of [-root,root])s+=line(xc[0],Y(v),xc[1],Y(v),ink,1.3);
+ s+=path(contour,ink,'none',2.6);
+ s+=line(xc[0]-21,cy,xc[7]+21,cy,muted,1.2,'22 5 4 5');
+ const top=26,allY=285;
+ const mid=series.map(i=>(xc[i]+xc[i+1])/2);
+ // Maintain readable labels even when a step is much shorter than its neighbours.
+ function spaced(k){
+   let out=[...mid],half=series.map(i=>Math.min(65,Math.max(27,fs*.31*f(k,i).length+10)));
+   out[0]=Math.max(half[0]+6,out[0]);
+   for(let i=1;i<7;i++)out[i]=Math.max(out[i],out[i-1]+half[i]+half[i-1]+5);
+   out[6]=Math.min(out[6],994-half[6]);
+   for(let i=5;i>=0;i--)out[i]=Math.min(out[i],out[i+1]-half[i]-half[i+1]-5);
+   if(out[0]<half[0]+6)return series.map(i=>73+142*i);
+   return out;
+ }
+ const labelX=spaced('d'),lengthX=spaced('l');
+ const shiftLengths=series.some(i=>Math.abs(lengthX[i]-mid[i])>3 || (xc[i+1]-xc[i])<Math.min(127,Math.max(54,f('l',i).length*fs*.62+19))+18);
+ const dimY=shiftLengths?227:239;
+ const tip=(k,i,cx,yy)=>{
+   let t=f(k,i),active=index===i&&(key===k||key==='t'||key==='p');
+   let sz=Math.min(fs,108/(.58*t.length));
+   let ww=Math.max(54,t.length*sz*.62+19);
+   let boxh=sz+10;
+   return open(k,i,names[i]+' · '+(k==='l'?'Chiều dài ':'Đường kính ')+t+' mm')+
+    '<rect x="'+(cx-ww/2)+'" y="'+(yy-boxh/2)+'" width="'+ww+'" height="'+boxh+'" rx="6" fill="'+(active?hi:live?'#ebf4fc':'white')+'"/>'+
+    text(cx,yy+sz*.34,t,active?'white':blue,sz)+'</g>';
+ };
+ for(let i=0;i<=7;i++){
+  let edge=edgeRadius(m,i,r);
+  s+=line(xc[i],Y(-edge)+4,xc[i],(i===0||i===7?allY:dimY)+6,muted,1.1);
+ }
+ for(let i of series){
+  let xMid=mid[i]+(i===6?pulleyLength(m)*scale/2:0),rr=r[i],a=xc[i],b=xc[i+1],ty=Y(rr),c=index===i?hi:blue;
+  if(i===0&&m.l[0]*.5<profilePts[1][0])ty=Y(r[0]-profilePts[1][0]+m.l[0]*.5);
+  s+=path([[labelX[i],top+9],[labelX[i],48],[xMid,ty-10],[xMid,ty]],c,'none',1.45);
+  s+=path([[xMid,ty+.6],[xMid-2.7,ty-9],[xMid+2.7,ty-9],[xMid,ty+.6]],c,c,.55);
+  s+=line(a,dimY,b,dimY,c,1.25);
+  let as=Math.min(9,(b-a)*.29);
+  s+=arr(a,dimY,1,as)+arr(b,dimY,-1,as);
+  if(shiftLengths)s+=line(mid[i],dimY,lengthX[i],252,blue,1.1);
+  if(live)s+='<rect aria-hidden="true" data-pick="d'+i+'" fill="transparent" x="'+a+'" y="'+Math.min(ty,cy-23)+'" width="'+(b-a)+'" height="'+Math.max(46,cy*2-ty*2)+'"/>';
+ }
+ s+=line(xc[0],allY,xc[7],allY,blue,1.4)+arr(xc[0],allY,1)+arr(xc[7],allY,-1);
+ const all=symbolic?'L':fmt(len)+' mm',sz=mobile?26:fs,ww=all.length*sz*.59+18;
+ s+='<rect fill="white" x="'+(500-ww/2)+'" y="'+(allY-sz*.56)+'" width="'+ww+'" height="'+(sz*1.16)+'"/>'+text(500,allY+sz*.34,all,blue,sz,650);
+ for(let i of series)s+=tip('d',i,labelX[i],top)+tip('l',i,lengthX[i],shiftLengths?252:dimY);
+ return s+'</svg>';
+}
+function drawPlan(){
+ $('diagram').innerHTML=plan(model,'screen',selected,kind);
+}
+function pick(e){
+ let target=e.target.closest('[data-pick]');if(!target)return;
+ let id=target.dataset.pick;
+ focusPart(+id[1],id[0]);
+}
+$('diagram').addEventListener('click',pick);
+$('diagram').addEventListener('pointerdown',e=>{if(e.target.closest('[data-pick]')&&e.pointerType==='mouse')e.preventDefault()});
+$('diagram').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+
+// Orthographic renderer. Intersections are computed in shaft coordinates, in mm.
+function cast(m,pts,width,height){
+ const {sin,cos,sqrt,max,min,abs,atan2,exp,hypot,PI}=Math;
+ const co=cos(m.a*PI/180),si=sin(m.a*PI/180),k=si/co;
+ const R=max(...m.d)/2,L=pts.at(-1)[0],r=m.d[0]/2,l=m.l[0];
+ const tilt=4.6*PI/180,cb=cos(tilt),sb=sin(tilt);
+ let left=Infinity,right=-Infinity,upper=-Infinity,lower=Infinity;
+ for(let [x,rad] of pts){
+   let h=rad*hypot(si*cb,sb),v=rad*hypot(si*sb,cb);
+   left=min(left,x*co*cb-h);right=max(right,x*co*cb+h);
+   upper=max(upper,x*co*sb+v);lower=min(lower,x*co*sb-v);
+ }
+ let unit=min(.926*width/(right-left),.80*height/(upper-lower));
+ const midx=(right+left)*.5,midy=(upper+lower)*.5;
+ const px=new Uint8ClampedArray(4*width*height);
+ let cones=[],faces=[],seats=[];
+ function plane(x,inner,outer){
+   if(abs(k)>1e-6 && outer>inner)faces.push({x,inner,outer,ax:k>0?-1:1});
+ }
+ const pitch=.30*r,deep=.174*r,lead=pts[1][0];
+ if(k>0){plane(0,0,r-lead);plane(l,0,m.d[1]/2)}
+ if(k<0){plane(L,0,m.d[6]/2);plane(l,0,r-deep)}
+ for(let i=3;i<pts.length-1;i++){
+   let [a,b]=pts[i],[c,d]=pts[i+1];
+   if(a===c){
+     if(k*(d-b)>0)plane(a,min(b,d),max(b,d));
+     if(b!==d)seats.push([a,min(b,d),min(abs(b-d)*.5,min(b,d)*.28)]);
+     continue;
+   }
+   let slope=(d-b)/(c-a);
+   let den=1-slope*slope*k*k;
+   cones.push({a,b,c,d,slope,den,near:min(a-abs(k*b),c-abs(k*d)),far:max(a+abs(k*b),c+abs(k*d)),big:max(b,d)});
+   if(b!==d)seats.push([b<d?a:c,min(b,d),min(abs(b-d)*.55,min(b,d)*.36)]);
+ }
+ const ref=[[-3.15,60],[-3.03,110],[-2.86,188],[-2.68,154],[-2.44,91],[-2.16,50],[-1.92,47],[-1.63,61],[-1.28,92],[-1.08,141],[-.62,176],[-.38,148],[-.1,96],[.12,135],[.46,197],[.79,241],[1.05,249],[1.25,226],[1.55,184],[1.9,135],[2.3,91],[2.48,101],[2.85,183],[3.09,100],[3.15,61]];
+ const ramp=new Float32Array(2049);
+ for(let i=0,j=1;i<=2048;i++){
+   let a=(i/1024-1)*PI;while(a>ref[j][0])j++;
+   let [x,y]=ref[j-1],[x2,y2]=ref[j];ramp[i]=y+(a-x)*(y2-y)/(x2-x);
+ }
+ function threadRadius(x,s,z){
+   let phase=x/pitch-atan2(z,-s)/(2*PI);
+   return min(r-min(deep,max(0,abs(phase-Math.round(phase))-.07)*2.60*pitch),r-lead+x);
+ }
+ const maxD=.5*(right-left)+3/unit,maxH=.5*(upper-lower)+3/unit;
+ for(let j=0;j<height;j++){
+  let yy=(height*.47-j-.5)/unit,ty=midy+yy;
+  if(yy>maxH)continue;
+  for(let i=0;i<width;i++){
+   let xx=(i+.5-width*.5)/unit,tx=midx+xx;
+   let q=(tx*cb+ty*sb)/co,z=-tx*sb+ty*cb;
+   const p=4*(i+j*width),z2=z*z;
+   let s=-Infinity,nx=0,ny=0,nz=0,face=false,th=false,ao=1;
+   if(yy>=-maxH&&abs(xx)<=maxD&&abs(z)<=R){
+    for(let pl of faces){
+     let w=(q-pl.x)/k,rr=w*w+z2;
+     if(w>s&&rr<=pl.outer**2&&rr>=pl.inner**2){s=w;nx=pl.ax;ny=0;nz=0;face=true}
+    }
+    for(let c of cones){
+     if(q<c.near||q>c.far||abs(z)>c.big)continue;
+     let a=c.slope,h=c.b+(q-c.a)*a,b=-a*k,den=c.den;
+     let disc=h*h-den*z2;
+     if(disc<0)continue;
+     let depth=abs(den)<1e-10?(z2-h*h)/(2*h*b):(h*b+sqrt(disc))/den;
+     if(!(depth>s)||!Number.isFinite(depth))continue;
+     let xq=q-depth*k;
+     if(xq<c.a-1e-8||xq>c.c+1e-8)continue;
+     let rad=c.b+a*(xq-c.a);
+     s=depth;nx=-a;ny=s/rad;nz=z/rad;face=false;
+    }
+    if(q>=-abs(k)*r&&q<=l+abs(k)*r&&abs(z)<=r){
+     let limit=sqrt(max(0,r*r-z2)),start=limit,end=-limit;
+     if(k>0){start=min(start,q/k);end=max(end,(q-l)/k)}
+     if(k<0){start=min(start,(q-l)/k);end=max(end,q/k)}
+     if(k===0&&(q<0||q>l))start=-Infinity;
+     let step=r*.013;
+     for(let d=start;d>=end-1e-9&&d>s;d-=step){
+       let x=q-d*k;
+       if(d*d+z2>threadRadius(x,d,z)**2+1e-10)continue;
+       let lo=d,hi=min(start,d+step);
+       for(let b=0;b<8;b++){
+        let v=(lo+hi)*.5;if(v*v+z2<=threadRadius(q-v*k,v,z)**2)lo=v;else hi=v;
+       }
+       s=lo;x=q-k*s;
+       let rho=sqrt(s*s+z2),phase=x/pitch-atan2(z,-s)/(2*PI);
+       let w=phase-Math.round(phase),g=abs(w);
+       let dr=g>.07&&g<.07+deep/(2.6*pitch)?-Math.sign(w)*2.6:0;
+       let leadIn=x<lead&&rho>=r-lead+x-.00012*r;
+       let dt=leadIn?0:-dr*pitch/(2*PI);
+       if(abs(x)<1e-8||abs(x-l)<1e-8){face=true;nx=k>0?-1:1;ny=0;nz=0}
+       else{face=false;nx=leadIn?-1:-dr;ny=s/rho-dt*z/(rho*rho);nz=z/rho+dt*s/(rho*rho);th=!leadIn;
+         ao=th?.45+.55*min(1,max(0,(rho-r+deep)/deep))**.72:1}
+       break;
+     }
+    }
+   }
+   if(s===-Infinity){
+    if(z<-.25*R && q>-R&&q<L+R){
+     let st=(z/R+1.13)/.255;
+     let shadow=exp(-st*st)*min(1,(R+q)/(2.1*R),(L+R-q)/(2.1*R));
+     px[p]=29;px[p+1]=54;px[p+2]=73;px[p+3]=shadow*32*min(1,(height-1-j)/(.13*height),i/(width*.045),(width-1-i)/(width*.045));
+    }
+    continue;
+   }
+   let x=q-k*s,rho=sqrt(s*s+z2),norm=sqrt(nx*nx+ny*ny+nz*nz);
+   nx/=norm;ny/=norm;nz/=norm;
+   let nv=min(1,max(0,-si*nx+co*ny)),rx=2*nx*nv+si,rs=2*ny*nv-co,rz=2*nz*nv;
+   let angle=atan2(rz,rs)+.1*(x/L-.5),theta=atan2(z,s),a=angle;
+   if(a>PI)a-=PI*2;if(a< -PI)a+=2*PI;
+   let lum=ramp[min(2048,max(0,Math.round((a/PI+1)*1024)))];
+   let grain=(sin(44*x)+sin(96*x+cos(34*x))+sin(151*x)+sin(28*x+cos(17*x)))*2.3;
+   lum+=grain+5*sin(x*.093+theta*2)+3*sin(.15*x+theta);
+   if(face){
+     lum=155+65*cos(2*(theta-.64))+10*cos(5*(theta-.7))+10*sin(3*theta+2)+4*sin(31*rho)+5*sin(127*rho)+2*sin(75*rho);
+   }else if(th)lum=lum*(.82+.17*(nx<0))+23*max(-rx,0);
+   else if(abs(nx)>.001)lum=35+.67*lum+56*abs(rx)+sin(9*rx+angle)*15;
+   else{
+     let endgap=min(abs(x-L),abs(x-l));
+     for(let f of seats)if(rho>f[1]+.0001)endgap=min(endgap,abs(x-f[0]));
+     if(endgap<.12)lum+=37*cos(endgap*11);
+   }
+   for(let [a,b,w] of seats){
+     if(abs(x-a)<6*w&&abs(rho-b)<6*w)ao*=1-.43*exp(-sqrt((x-a)**2+(rho-b)**2)/w);
+   }
+   lum=lum*ao+(face?0:12*(1-nv)**3);
+   px[p]=max(12,lum*.99-8);px[p+1]=lum*1.001;px[p+2]=lum*.98+10;px[p+3]=255;
+  }
+ }
+ return px;
+}
+let worker=null,rid=0;
+try{
+ const code='const render='+cast.toString()+'; onmessage=function(e){let [m,profile,w,h,id]=e.data;let arr=render(m,profile,w,h);postMessage([arr,w,h,id],[arr.buffer])}';
+ const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ worker=new Worker(url);URL.revokeObjectURL(url);
+ worker.onmessage=e=>paint(...e.data);
+ worker.onerror=()=>{worker.terminate();worker=null;scheduleRender()};
+}catch(e){worker=null}
+function paint(arr,w,h,id){
+ if(id!==rid)return;
+ const c=$('scene');c.width=w;c.height=h;
+ c.getContext('2d').putImageData(new ImageData(arr,w,h),0,0);
+}
+function scheduleRender(fast=false){
+ let id=++rid;clearTimeout(timer);
+ timer=setTimeout(()=>{
+  const c=$('sceneBox'),mult=fast?1:Math.min(2.25,2020/c.clientWidth);
+  let w=Math.max(1,Math.round(c.clientWidth*mult)),h=Math.max(1,Math.round(c.clientHeight*mult));
+  if(worker)worker.postMessage([model,profile(model),w,h,id]);
+  else paint(cast(model,profile(model),w,h),w,h,id);
+ },fast?30:65);
+}
+
+function download(data,type,fn){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));
+ a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function basename(){return 'Truc-may-cuon-tag-L'+total(model)}
+// Keep an unmodified copy of the document template. Saved copies do not rely on local storage.
+function getTemplate(){
+ const root=document.documentElement.cloneNode(true);
+ for(let el of root.querySelectorAll('#rows .row:not(.legend)'))el.remove();
+ for(let id of ['diagram','boundary','err','snack','printout','length','max'])root.querySelector('#'+id).replaceChildren();
+ for(let att of ['height','width'])root.querySelector('#scene').removeAttribute(att);
+ for(const el of root.querySelectorAll('.option input'))el.removeAttribute('aria-invalid');
+ root.querySelector('#err').hidden=true;root.querySelector('#snack').hidden=true;
+ root.querySelector('#seed').textContent=JSON.stringify(model);
+ return '<!doctype html>\n'+root.outerHTML;
+}
+$('save').onclick=()=>{
+ if(!valid)return;
+ download(getTemplate(),'text/html;charset=utf-8',basename()+'.html');
+ notify('Đã tạo tệp HTML có số đo hiện tại.');
+};
+function coneNote(m){
+ const center=m.t?'Hai côn ở cổ trục dài '+fmt(m.t)+' mm mỗi bên, tính trong đoạn 05.':'Hai đầu cổ trục để vai vuông.';
+ const end=m.d[5]===m.d[6]?'Đoạn 06 và 07 cùng đường kính.':m.p?'Côn đầu puly dài '+fmt(m.p)+' mm, tính trong đoạn 07. Phần trụ còn '+fmt(m.l[6]-m.p)+' mm.':'Vai vuông ở đầu puly.';
+ return center+' '+end;
+}
+function svgSheet(m){
+ const text=(x,y,t,size=15,weight=500,anchor='start')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+t+'</text>';
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="155mm" viewBox="0 0 1080 565" font-family="Segoe UI, Arial, sans-serif" fill="#152e45"><rect width="1080" height="565" fill="white"/>';
+ s+=text(40,49,'Trục máy cuộn tag',28,650)+text(1040,47,'BẢN PHÁC THẢO  /  mm',16,600,'end');
+ s+='<path stroke="#9db0be" d="M40 66h1000"/><g transform="translate(40,80)">'+plan(m,'file')+'</g>';
+ for(let j=0;j<3;j++){
+  s+='<rect x="40" y="'+(400+j*31)+'" height="31" width="1000" fill="'+(j?'white':'#eef5fb')+'" stroke="#9eb4c3"/>';
+  s+=text(50,421+j*31,['Vị trí','Đường kính','Chiều dài'][j],15,600);
+  for(let i of series){
+   const x=179+123*i;
+   s+='<path d="M'+x+' '+(400+31*j)+'v31" stroke="#9eb4c3"/>';
+   s+=text(x+61.5,421+j*31,j===0?names[i]:j===1?(i?'Ø':'M')+fmt(m.d[i]):fmt(m.l[i]),15,j?500:600,'middle');
+  }
+ }
+ s+=text(40,521,coneNote(m),15);
+ return s+text(40,545,'Ren được biểu diễn quy ước. Cần xác nhận số đo, bước ren, vật liệu và dung sai trước khi gia công.',15)+'</svg>';
+}
+$('svg').onclick=()=>{if(valid)download(svgSheet(model),'image/svg+xml;charset=utf-8',basename()+'.svg')};
+function makeDxf(m,blank=false){
+ const A=[],put=(...v)=>A.push(...v.map(n=>typeof n==='number'?String(+n.toFixed(8)):String(n)));
+ const x=positions(m),r=m.d.map(n=>n/2),R=Math.max(...r),L=total(m),u=Math.max(L/122,R/13);
+ const pts=profile(m);
+ const seg=(a,b,c,d,layer='EDGES')=>{if(a!==c||b!==d)put(0,'LINE',8,layer,10,a,20,b,30,0,11,c,21,d,31,0)};
+ const txt=(a,b,v,sz=2,layer='DIM',center=true)=>{
+  put(0,'TEXT',8,layer,10,a,20,b,30,0,40,sz*u,1,v,7,'STANDARD');
+  if(center)put(72,1,73,2,11,a,21,b,31,0);
+ };
+ const arrow=(a,b,dir,n)=>{put(0,'SOLID',8,'DIM',10,a,20,b,11,a+dir*n,21,b+.24*n,12,a+dir*n,22,b-.24*n,13,a+dir*n,23,b-.24*n)};
+ put(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$INSUNITS',70,4,9,'$MEASUREMENT',70,1,9,'$EXTMIN',10,-8*u,20,-R-28*u,30,0,9,'$EXTMAX',10,L+8*u,20,R+24*u,30,0,0,'ENDSEC');
+ put(0,'SECTION',2,'TABLES',0,'TABLE',2,'LTYPE',70,3);
+ for(let [n,t] of [['CONTINUOUS',[]],['DASHED',[1.2,-.7]],['CENTER',[6,-1,1,-1]]]){
+  put(0,'LTYPE',2,n,70,0,3,n,72,65,73,t.length,40,t.reduce((s,v)=>s+Math.abs(v)*u,0));for(let v of t)put(49,v*u);
+ }
+ put(0,'ENDTAB',0,'TABLE',2,'LAYER',70,8);
+ for(let [layer,col,lt] of [['0',7],['PROFILE',7],['EDGES',7],['THREAD',7],['ZONE',8,'DASHED'],['AXIS',1,'CENTER'],['DIM',4],['NOTES',7]]){
+   put(0,'LAYER',2,layer,70,0,62,col,6,lt||'CONTINUOUS');
+ }
+ put(0,'ENDTAB',0,'TABLE',2,'STYLE',70,1,0,'STYLE',2,'STANDARD',70,0,40,0,41,1,50,0,71,0,42,2.5,3,'txt',4,'',0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'BLOCKS',0,'ENDSEC',0,'SECTION',2,'ENTITIES');
+ let poly=pts.concat(pts.slice().reverse().map(([q,v])=>[q,-v]));
+ put(0,'POLYLINE',8,'PROFILE',66,1,10,0,20,0,30,0,70,1);
+ for(let j=0;j<poly.length;j++){
+   const [a,b]=poly[j];
+   if(j&&a===poly[j-1][0]&&b===poly[j-1][1])continue;
+   put(0,'VERTEX',8,'PROFILE',10,a,20,b,30,0,70,0);
+ }
+ put(0,'SEQEND',8,'PROFILE');
+ const radiusAt=i=>edgeRadius(m,i,r);
+ for(let i=1;i<=6;i++){
+  let rad=radiusAt(i);
+  seg(x[i],-rad,x[i],rad,(r[i]===r[i-1]&&i!==1)?'ZONE':'EDGES');
+ }
+ for(const [z,rad] of taperEnds(m))seg(z,-rad,z,rad);
+ for(let f of [-1,1])seg(0,f*r[0]*.83,x[1],f*r[0]*.83,'THREAD');
+ seg(-3*u,0,L+3*u,0,'AXIS');
+ let y=-R-6*u,yd=-R-12*u,yt=R+8*u;
+ for(let i=0;i<8;i++)seg(x[i],-radiusAt(i)-u*.6,x[i],(i===0||i===7?yd:y)-u,'DIM');
+ const nice=n=>String(round(n));
+ for(let i of series){
+  let a=x[i],b=x[i+1],mid=(a+b)/2,lead=mid+(i===6?pulleyLength(m)/2:0);
+  let t=blank?'L'+(i+1):nice(m.l[i]),dd=blank&&i!==0?'D'+(i+1):(i?'%%c':'M')+nice(m.d[i]);
+  let z=(i+.5)*L/7,short=b-a<(.9*t.length+4)*u;
+  seg(a,y,b,y,'DIM');arrow(a,y,1,Math.min(1.75*u,(b-a)*.22));arrow(b,y,-1,Math.min(1.75*u,(b-a)*.22));
+  if(short){seg(mid,y,z,y-2*u,'DIM');txt(z,y-3.65*u,t,1.7)}else txt(mid,y+1.65*u,t,1.85);
+  seg(lead,r[i],lead,r[i]+1.7*u,'DIM');seg(lead,r[i]+1.7*u,z,yt-1.8*u,'DIM');
+  seg(lead,r[i],lead-.43*u,r[i]+1.38*u,'DIM');seg(lead,r[i],lead+.43*u,r[i]+1.38*u,'DIM');
+  txt(z,yt,dd,1.9);
+  txt(z,yt+3.45*u,['DAU REN','THAN TRUC','VAI TRUC','BAC DAN 1','CO TRUC','BAC DAN 2','LAP PULY'][i],1.55,'NOTES');
+ }
+ seg(0,yd,L,yd,'DIM');arrow(0,yd,1,1.8*u);arrow(L,yd,-1,1.8*u);
+ txt(L/2,yd+1.75*u,blank?'L':nice(L)+' mm',2.1);
+ txt(L/2,R+18*u,'TRUC MAY CUON TAG  /  BAN PHAC THAO  /  mm',2.7,'NOTES');
+ txt(L/2,-R-17*u,'HAI CON CO TRUC DAI '+nice(m.t)+' mm MOI BEN, TINH TRONG DOAN 05.',1.8,'NOTES');
+ txt(L/2,-R-24.5*u,'CON DAU PULY DAI '+nice(pulleyLength(m))+' mm TRONG DOAN 07. PHAN TRU CON '+nice(m.l[6]-pulleyLength(m))+' mm.',1.65,'NOTES');
+ txt(L/2,-R-21*u,'CAN XAC NHAN SO DO, BUOC REN, VAT LIEU VA DUNG SAI TRUOC KHI GIA CONG.',1.65,'NOTES');
+ put(0,'ENDSEC',0,'EOF');return A.join('\r\n')+'\r\n';
+}
+$('dxf').onclick=()=>{if(valid)download(makeDxf(model),'application/dxf',basename()+'.dxf')};
+function preparePrint(){
+ if(!valid){$('printout').textContent='Cần sửa các ô kích thước trước khi in.';return}
+ let m=model;
+ let c=document.createElement('canvas');c.width=2350;c.height=470;
+ c.getContext('2d').putImageData(new ImageData(cast(m,profile(m),c.width,c.height),c.width,c.height),0,0);
+ const row=(name,values,tag)=>'<tr><th>'+name+'</th>'+values.map(v=>'<'+tag+'>'+v+'</'+tag+'>').join('')+'</tr>';
+ $('printout').innerHTML='<div class="flex"><h1>Trục máy cuộn tag</h1><strong>BẢN PHÁC THẢO &nbsp; / &nbsp; Đơn vị mm &nbsp; / &nbsp; Không theo tỷ lệ</strong></div><img alt="Phối cảnh trục" src="'+c.toDataURL()+'"><div id="psvg">'+plan(m,'file')+'</div><table>'+row('Vị trí',names,'th')+row('Đường kính',m.d.map((n,i)=>(i?'Ø':'M')+fmt(n)),'td')+row('Chiều dài',m.l.map(fmt),'td')+'</table><p>'+coneNote(m)+'</p><p>Ren được biểu diễn quy ước. Cần xác nhận số đo, bước ren, vật liệu và dung sai trước khi gia công.</p>';
+}
+$('print').onclick=()=>{if(valid)window.print()};
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',()=>$('printout').replaceChildren());
+showValue(initial);validate();
+new ResizeObserver(()=>{drawPlan();scheduleRender()}).observe($('sceneBox'));
+
+</script>
+</body>
+</html>
