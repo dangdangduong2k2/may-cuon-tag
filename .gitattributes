@@ -11,3 +11,4 @@
 *.png binary
 *.mp4 binary
 *.pdf binary
+*.csv -text whitespace=cr-at-eol
