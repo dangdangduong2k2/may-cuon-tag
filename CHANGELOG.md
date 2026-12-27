@@ -2,6 +2,13 @@
 
 Các ngày dưới đây theo mốc lưu bản thiết kế. [Bản phát hành ngày 26/12/2026](https://github.com/dangdangduong2k2/may-cuon-tag/releases/tag/v2026.12.26) tập hợp toàn bộ 279 tệp gốc. Số gói tương ứng với cột đầu của [danh mục](DANH-MUC.csv).
 
+## 27/12/2026 · [R3.27 · Trụ 200 mm và cảm biến EE-SX671](08-lap-rap-R3.27/)
+
+- Trục chính Ø12 × 240 mm, trục phụ Ø10 mm dùng một ổ 6900. Cảm biến quang EE-SX671 đọc cung che 40°.
+- So với R3.26, hạ trụ A02 và nóc vỏ 20 mm. Vỏ thép dày 2 mm, rộng 135 mm, cao 211 mm. Khe giữa dây đai và nóc còn 3 mm.
+- Rút khoảng cách hai tâm tay nối F09 từ 138 xuống 130 mm. Trên CAD, tay nối cách đế 2,18 mm ở 25° và trục Ø8 cách vành mica 3,33 mm ở 110°.
+- Thêm mô hình HTML, 8 STEP, 8 DXF, 7 STL, bảng chi tiết và kết quả kiểm tra hành trình. Các gói 01–08 của đợt lưu trữ ngày 26/12 vẫn giữ nguyên.
+
 ## 26/12/2026 · Vành mica Ø230 · Gói 08
 
 - Tăng đường kính ngoài từ 170 lên 230 mm. Giữ lỗ tâm Ø13 và 4 lỗ Ø3,2 trên vòng chia Ø48 để dùng cùng đĩa 4 cánh.

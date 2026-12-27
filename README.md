@@ -1,18 +1,28 @@
 # Máy cuộn tag
 
-Máy cuộn giấy dùng động cơ Step 42, bộ truyền dây tròn giảm tốc 3:1 và tay đè có cảm biến góc AS5600. Cụm giữ cuộn mới nhất ghép **đĩa in 3D 4 cánh** với **vành mica Ø230 khoét 8 ô**, dùng cho lõi giấy có đường kính trong 75 mm.
+## R3.27 · Máy cuộn tag dùng cảm biến quang EE-SX671
 
-[**Tải các bản hiện hành**](https://github.com/dangdangduong2k2/may-cuon-tag/archive/refs/heads/main.zip) · [Lịch sử thay đổi](CHANGELOG.md) · [8 gói lưu trữ](https://github.com/dangdangduong2k2/may-cuon-tag/releases/tag/v2026.12.26) · [Tra cứu 279 tệp](DANH-MUC.csv)
+[**Mô hình 3D HTML**](08-lap-rap-R3.27/May-cuon-tag-R3.27-EE-SX671.html) · [Tổng lắp STEP](08-lap-rap-R3.27/May-R3.27/May-cuon-tag-R3.27-EE-SX671.step) · [Danh sách 98 chi tiết](08-lap-rap-R3.27/May-R3.27/BOM-R3.27.csv) · [STL, STEP và DXF](08-lap-rap-R3.27/May-R3.27/)
+
+**Xem 3D** — Tải tệp HTML bằng nút **Download raw file**, rồi mở trên trình duyệt. Chọn **Toàn máy**, **Bàn A1 mini** hoặc **Tay đè** để xem [hành trình từ 25° đến 110°](08-lap-rap-R3.27/May-R3.27/Kiem-tra-hanh-trinh-R3.27.csv). Để dùng các nút tải chi tiết trong HTML, giữ thư mục `May-R3.27` cạnh tệp HTML sau khi giải nén [bộ thiết kế](https://github.com/dangdangduong2k2/may-cuon-tag/archive/refs/heads/main.zip).
+
+**In 3D** — Dùng 7 STL trong thư mục 08. [Trụ A02 cao 200 mm](08-lap-rap-R3.27/May-R3.27/A02-Tru-H200-A1-mini-45deg.stl) đã đặt nằm chéo 45°, chiếm 173,42 × 173,42 mm. Giữ tỉ lệ 100%, canh giữa và kiểm tra support ở trần khoang, vai ổ bi trong Bambu Studio. [Tay nối F09](08-lap-rap-R3.27/May-R3.27/F09-Tay-noi-130-tan-M3.stl) có khoảng cách hai tâm 130 mm. Bản này đã kiểm tra trên CAD, chưa in và lắp thử.
+
+## Các phiên bản trước · Thư mục 01–07
+
+Các hướng dẫn bên dưới áp dụng cho bản dùng AS5600 và các cụm tham khảo của V10. Máy cuộn giấy dùng động cơ Step 42, bộ truyền dây tròn giảm tốc 3:1 và tay đè có cảm biến góc AS5600. Cụm giữ cuộn ghép **đĩa in 3D 4 cánh** với **vành mica Ø230 khoét 8 ô**, dùng cho lõi giấy có đường kính trong 75 mm.
+
+[Tải kho thiết kế](https://github.com/dangdangduong2k2/may-cuon-tag/archive/refs/heads/main.zip) · [Lịch sử thay đổi](CHANGELOG.md) · [8 gói lưu trữ](https://github.com/dangdangduong2k2/may-cuon-tag/releases/tag/v2026.12.26) · [Tra cứu 279 tệp](DANH-MUC.csv)
 
 ![Vành mica Ø230 khoét 8 ô và đĩa 4 cánh](01-vanh-mica/Vanh-mica-D230-8-o.png)
 
-## Cắt và lắp vành
+### Cắt và lắp vành
 
 1. Chọn một trong hai bản cắt [DXF](01-vanh-mica/Vanh-mica-D230-8-o.dxf) hoặc [SVG](01-vanh-mica/Vanh-mica-D230-8-o.svg). Đặt đơn vị mm, tỉ lệ 1:1. Kiểm tra đường kính ngoài 230 mm trước khi cắt. File có 14 đường kín trên lớp CUT, chưa bù bề rộng đường cắt.
 2. Dùng [bản kiểm tra A3](01-vanh-mica/Vanh-mica-D230-8-o-Kiem-tra-A3.pdf) ở 100% để đối chiếu. Giữa vành có lỗ Ø13 và 4 lỗ Ø3,2 trên vòng chia Ø48. Tám ô bo R7 chừa vùng tâm Ø90, nan rộng 12 và vành ngoài rộng 12. Diện tích mica giảm 50,9% so với bản kín cùng lỗ và độ dày.
 3. In [đĩa giữ lõi](02-dia-4-canh/Dia-4-canh-day-2p2.3mf) với mặt phẳng đặt trên bàn. Đặt mặt phẳng này áp vào mica và căn 4 lỗ để bắt vít M3. Cánh và bầu trục hướng về phía lõi. Xem [mô hình 3D của cả cụm](01-vanh-mica/Vanh-mica-D230-8-o-3D.html). Mica dày 3 mm trong mô phỏng là giả định, cần chọn chiều dài vít theo tấm thực tế.
 
-## Chọn tệp theo cụm
+### Chọn tệp theo cụm
 
 Kích thước dưới đây tính bằng mm. Tải các tệp HTML về máy rồi mở bằng trình duyệt để xoay mô hình hoặc xem hoạt cảnh.
 
@@ -28,7 +38,7 @@ Kích thước dưới đây tính bằng mm. Tải các tệp HTML về máy r�
 | [Trục chính L237 tham khảo](06-truc-chinh-tham-khao/) | Bản gốc có ren M15 × 1,5, cổ bạc Ø15 và đầu puly Ø12 | [Chỉnh kích thước](06-truc-chinh-tham-khao/Truc-may-cuon-tag.html) · [Bản tiện cũ](06-truc-chinh-tham-khao/Ban-ve-tien-truc-L237-phoi-nhom.pdf) |
 | [Tổng lắp V10](07-lap-rap-V10/) | Mô hình tham khảo ngày 18/12, gồm gá AS5600 và vỏ tháo rời | [STEP](07-lap-rap-V10/CAD/May-cuon-V10-AS5600.step) · [Video 38 bước](07-lap-rap-V10/Lap-rap-may-cuon-tag-V10.mp4) · [Hướng dẫn](07-lap-rap-V10/Huong-dan-V10.txt) |
 
-## Đối chiếu trước khi chế tạo
+### Đối chiếu trước khi chế tạo
 
 **Các cụm đã thay đổi sau bản tổng lắp V10.** Chưa có bản tổng lắp xác nhận độ vừa của tất cả các chi tiết mới cùng lúc.
 

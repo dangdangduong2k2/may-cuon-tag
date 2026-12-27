@@ -1,0 +1,99 @@
+﻿Mã,Cụm,Tên chi tiết,Số lượng,Nguồn / ghi chú,Xmin,Ymin,Zmin,Xmax,Ymax,Zmax,Thể tích mm³
+A01,Khung và đế,"Đế 250,5 × 145 × 5",1,Hai bên nhô 5 mm so với vỏ • đầu phía cuộn nhô 5 mm qua mút C01 • mép sau X = 56 • 4 lỗ M6 và 6 lỗ M4 loe 90° từ đáy,-194.5,-72.5,0.0,56.0,72.5,5.0,179454.839
+A02,Khung và đế,Trụ cao 200 • gá liền khối • 4 ren giữ mặt,1,"Một ổ phụ Ø22 phía tay đè • mặt trong khoang lùi 6 mm • hai lỗ Ø7 cách 19 • Mặt cuộn 4 lỗ Ø3,3 sâu 12 tarô M4 sâu 10 tại Y ±22, cao 35 và 168 từ chân trụ",-30.0,-32.0,5.0,30.0,32.0,205.0,432664.306
+A03,Khung và đế,Vít chìm M6 × 16 • bao ren,1,Đề xuất,-26.35,-28.35,0.45,-13.65,-15.65,16.0,448.657
+A04,Khung và đế,Vít chìm M6 × 16 • bao ren,1,Đề xuất,-26.35,15.65,0.45,-13.65,28.35,16.0,448.657
+A05,Khung và đế,Vít chìm M6 × 16 • bao ren,1,Đề xuất,13.65,-28.35,0.45,26.35,-15.65,16.0,448.657
+A06,Khung và đế,Vít chìm M6 × 16 • bao ren,1,Đề xuất,13.65,15.65,0.45,26.35,28.35,16.0,448.657
+A07,Khung và đế,Vít chìm M4 × 8 giữ vỏ,1,"Vặn từ dưới đế • chân tarô M4 • lục giác 2,5 • bao chân ren Ø3,3",-16.0,-58.5,0.5,-8.0,-50.5,8.5,111.605
+A08,Khung và đế,Vít chìm M4 × 8 giữ vỏ,1,"Vặn từ dưới đế • chân tarô M4 • lục giác 2,5 • bao chân ren Ø3,3",8.0,-58.5,0.5,16.0,-50.5,8.5,111.605
+A09,Khung và đế,Vít chìm M4 × 8 giữ vỏ,1,"Vặn từ dưới đế • chân tarô M4 • lục giác 2,5 • bao chân ren Ø3,3",-16.0,50.5,0.5,-8.0,58.5,8.5,111.605
+A10,Khung và đế,Vít chìm M4 × 8 giữ vỏ,1,"Vặn từ dưới đế • chân tarô M4 • lục giác 2,5 • bao chân ren Ø3,3",8.0,50.5,0.5,16.0,58.5,8.5,111.605
+A11,Khung và đế,Vít chìm M4 × 8 giữ vỏ,1,"Vặn từ dưới đế • chân tarô M4 • lục giác 2,5 • bao chân ren Ø3,3",39.0,-16.0,0.5,47.0,-8.0,8.5,111.605
+A12,Khung và đế,Vít chìm M4 × 8 giữ vỏ,1,"Vặn từ dưới đế • chân tarô M4 • lục giác 2,5 • bao chân ren Ø3,3",39.0,8.0,0.5,47.0,16.0,8.5,111.605
+B01,Vỏ và bảng điều khiển,Đai thép 2 mm • hai vách và nóc,1,"Rộng 135 × sâu 88 × cao 211 • 4 nếp 45° ở hai vai 32 × 32 và 2 chân 88 × 18 chấn suốt 90° • Ri2 • 4 lỗ tarô M4 đáy • 2 cửa công tắc, lỗ đèn Ø7,6 và lỗ biến trở Ø7,5",-32.0,-67.5,5.0,56.0,67.5,216.0,95922.862
+B02,Vỏ và bảng điều khiển,Lưng hàn • chân 90 × 18 mm,1,"Thép 2 mm • chân lọt giữa hai chân bên • khe 0,5 mỗi bên • chấn 90° Ri2 • rãnh thoát 2 mm • 2 lỗ tarô M4 đáy • hàn sau chấn",34.0,-65.25,5.0,56.0,65.25,213.75,55701.871
+B03,Vỏ và bảng điều khiển,Thân công tắc 1,1,"Mặt ngoài vách Y = −67,5 • V10 #36",-16.0,-70.5,59.0,0.0,-64.5,82.0,1924.08
+B04,Vỏ và bảng điều khiển,Nút nguồn,1,"Mặt ngoài vách Y = −67,5 • V10 #37",-13.1,-71.5,62.0,-2.9,-70.5,79.0,173.4
+B05,Vỏ và bảng điều khiển,Thân công tắc 2,1,"Mặt ngoài vách Y = −67,5 • V10 #38",8.0,-70.5,59.0,24.0,-64.5,82.0,1924.08
+B06,Vỏ và bảng điều khiển,Nút chọn,1,"Mặt ngoài vách Y = −67,5 • V10 #39",10.9,-71.5,62.0,21.1,-70.5,79.0,173.4
+B07,Vỏ và bảng điều khiển,Đèn báo,1,"Mặt ngoài vách Y = −67,5 • V10 #40",0.4,-69.5,94.4,7.6,-64.5,101.6,203.575
+B08,Vỏ và bảng điều khiển,Mặt tháo phía cuộn • thép 2 mm,1,"Bắt vào trụ A02 • 4 lỗ Ø4,5 loe Ø8 góc 90° từ mặt ngoài • lỗ qua trục Ø20 và Ø18 • khe ngang và đứng ở hai chân 0,5 • góc dưới R1,5 • khe viền bên và nóc 0,6",-32.0,-64.9,5.5,-30.0,64.9,213.4,50578.488
+B09,Vỏ và bảng điều khiển,Vít chìm M4 × 10 giữ mặt trước,1,"Đầu Ø7,8 góc 90° • chìm 0,1 • khóa lục giác 2,5 • mô hình bao chân ren Ø3,3",-31.9,-25.9,36.1,-21.9,-18.1,43.9,115.172
+B10,Vỏ và bảng điều khiển,Vít chìm M4 × 10 giữ mặt trước,1,"Đầu Ø7,8 góc 90° • chìm 0,1 • khóa lục giác 2,5 • mô hình bao chân ren Ø3,3",-31.9,18.1,36.1,-21.9,25.9,43.9,115.172
+B11,Vỏ và bảng điều khiển,Vít chìm M4 × 10 giữ mặt trước,1,"Đầu Ø7,8 góc 90° • chìm 0,1 • khóa lục giác 2,5 • mô hình bao chân ren Ø3,3",-31.9,-25.9,169.1,-21.9,-18.1,176.9,115.172
+B12,Vỏ và bảng điều khiển,Vít chìm M4 × 10 giữ mặt trước,1,"Đầu Ø7,8 góc 90° • chìm 0,1 • khóa lục giác 2,5 • mô hình bao chân ren Ø3,3",-31.9,18.1,169.1,-21.9,25.9,176.9,115.172
+B13,Vỏ và bảng điều khiển,Biến trở xoay • trục Ø6,1,"Mẫu bố trí • thân Ø16, cổ M7, 3 chân hàn • tâm X39 Z70,5 • cần đối chiếu linh kiện thật trước khi cắt",31.0,-86.5,57.0,47.0,-54.5,78.5,2915.739
+B14,Vỏ và bảng điều khiển,Vòng đệm biến trở,1,"Ø12 × Ø7,2 × 0,6",33.0,-68.1,64.5,45.0,-67.5,76.5,43.429
+B15,Vỏ và bảng điều khiển,Tán khóa biến trở M7,1,"Lục giác 10 • dày 2,4 • ren giản lược",33.226,-70.5,65.5,44.774,-68.1,75.5,115.483
+B16,Vỏ và bảng điều khiển,Núm vặn Ø20 • trục Ø6,1,"Ø20 × 16 • 24 rãnh bám tay • lỗ mù Ø6 sâu 13,5 • cách tâm công tắc xanh 23",29.0,-89.5,60.5,49.0,-73.5,80.5,4315.13
+B17,Vỏ và bảng điều khiển,Vạch chỉ thị trên núm,1,"Vạch trắng 1,4 × 6, chìm 0,5, mặt ngoài bằng mặt núm",38.3,-89.5,72.5,39.7,-89.0,78.5,4.2
+C01,Trục chính,"Trục R2 Ø12 × 240 • M12 × 1,75",1,98 mm ren + 2 mm thoát ren • hai rãnh phe rộng 1 mm,-189.5,-6.0,167.0,50.5,6.0,179.0,25065.465
+C02,Trục chính,Bạc đạn 6201-2Z • 12 × 32 × 10,1,Hai mặt chắn kim loại • hình bao và mặt chắn minh họa,-29.5,-16.0,157.0,-19.5,16.0,189.0,6700.355
+C03,Trục chính,Bạc đạn 6201-2Z • 12 × 32 × 10,1,Hai mặt chắn kim loại • hình bao và mặt chắn minh họa,19.5,-16.0,157.0,29.5,16.0,189.0,6700.355
+C04,Trục chính,"Ống lót thẳng Ø15 × 15 • lỗ Ø12,4",1,"Không vai • hở 0,4 mm theo đường kính trục Ø12",-45.5,-7.5,165.5,-30.5,7.5,180.5,839.276
+C06,Trục chính,Phe chặn • minh họa,1,Rãnh Ø10 × 1 • chưa chốt quy cách phe,-30.5,-8.25,164.75,-29.5,8.25,181.203,126.684
+C07,Trục chính,Phe chặn • minh họa,1,Rãnh Ø10 × 1 • chưa chốt quy cách phe,29.5,-8.25,164.75,30.5,8.25,181.203,126.684
+D01,Truyền động,Nắp sau Step 42,1,V10 #44,-15.0,-21.15,69.85,-9.0,21.15,112.15,10735.74
+D02,Truyền động,Thân Step 42,1,V10 #45,-9.0,-21.15,69.85,19.0,21.15,112.15,50100.12
+D03,Truyền động,Mặt bích Step 42,1,V10 #46,19.0,-21.15,69.85,27.0,21.15,112.15,11368.771
+D04,Truyền động,Cốt động cơ Ø5,1,V10 #47,27.0,-2.5,88.5,49.0,2.5,93.5,431.969
+D05,Truyền động,Vít động cơ M3,1,V10 #48,22.0,-18.25,72.75,33.0,-12.75,78.25,116.416
+D06,Truyền động,Vít động cơ M3,1,V10 #49,22.0,-18.25,103.75,33.0,-12.75,109.25,116.416
+D07,Truyền động,Vít động cơ M3,1,V10 #50,22.0,12.75,72.75,33.0,18.25,78.25,116.416
+D08,Truyền động,Vít động cơ M3,1,V10 #51,22.0,12.75,103.75,33.0,18.25,109.25,116.416
+D09,Truyền động,Puly nhỏ Ø24 • thân 12,1,"Lỗ Ø5,2 • vành Ø27 • đai tròn Ø4 • rãnh V 90° • mặt bầu liền với vai ô tán • lỗ vít M3 có nóc 45°",32.0,-13.5,77.5,50.65,13.5,104.5,6138.989
+D10,Truyền động,Puly lớn Ø72 • thân 12,1,"Lỗ Ø12,2 • vành Ø75 • đai tròn Ø4 • rãnh V 90° • mặt bầu liền với vai ô tán • lỗ vít M3 có nóc 45°",32.0,-37.5,135.5,50.65,37.5,210.5,37801.366
+D11,Truyền động,Dây tròn Ø4,1,V10 #54,36.0,-38.0,77.0,40.0,38.0,211.0,4044.767
+D12,Truyền động,Vít puly nhỏ M3 × 8,1,"Lục giác 2,5 • tỳ cốt Ø5",44.75,2.5,88.25,50.25,13.5,93.75,111.445
+D13,Truyền động,Vít puly lớn M3 × 8,1,"Lục giác 2,5 • tỳ cốt Ø12",44.75,6.0,170.25,50.25,17.0,175.75,111.445
+D14,Truyền động,Tán puly nhỏ M3,1,"DIN 934 • lắp trượt từ mặt ngoài • ngang 5,5 × dày 2,4",44.325,4.25,88.25,50.675,6.65,93.75,44.458
+D15,Truyền động,Tán puly lớn M3,1,"DIN 934 • lắp trượt từ mặt ngoài • ngang 5,5 × dày 2,4",44.325,7.75,170.25,50.675,10.15,175.75,44.458
+E01,Cảm biến quang và vít,Thân cảm biến quang EE-SX671,1,"Khe 5 × 9 mm, tâm tia cao 12,6 mm. Hai vị trí gá cách tâm 19 mm. Kích thước theo OMRON EE-SX47/67 trang 6.",-2.1,8.1,129.175,24.1,23.6,147.475,2147.268
+E02,Cảm biến quang và vít,Chân 1 · VCC,1,"Bước 2,54 mm, dày 0,3 mm, nhô 6,2 mm. Bề rộng và lỗ chân cắm minh họa.",6.44,20.05,126.775,7.94,20.35,132.975,2.483
+E03,Cảm biến quang và vít,Chân 2 · L,1,"Bước 2,54 mm, dày 0,3 mm, nhô 6,2 mm. Bề rộng và lỗ chân cắm minh họa.",8.98,20.05,126.775,10.48,20.35,132.975,2.483
+E04,Cảm biến quang và vít,Chân 3 · OUT,1,"Bước 2,54 mm, dày 0,3 mm, nhô 6,2 mm. Bề rộng và lỗ chân cắm minh họa.",11.52,20.05,126.775,13.02,20.35,132.975,2.483
+E05,Cảm biến quang và vít,Chân 4 · GND,1,"Bước 2,54 mm, dày 0,3 mm, nhô 6,2 mm. Bề rộng và lỗ chân cắm minh họa.",14.06,20.05,126.775,15.56,20.35,132.975,2.483
+E06,Cảm biến quang và vít,Cửa sổ đèn báo,1,"Cửa sổ 3 × 3 mm. Chiều cao nhô 0,25 mm minh họa.",8.0,17.15,137.525,11.0,17.4,140.525,2.25
+E07,Cảm biến quang và vít,Cửa phát hồng ngoại,1,"Khẩu độ 0,8 × 2 mm. Mặt kính ngang mặt trong nhánh cảm biến.",8.1,10.0,143.6,8.5,12.0,144.4,0.64
+E08,Cảm biến quang và vít,Cửa thu hồng ngoại,1,"Khẩu độ 0,8 × 2 mm. Mặt kính ngang mặt trong nhánh cảm biến.",13.5,10.0,143.6,13.9,12.0,144.4,0.64
+E10,Cảm biến quang và vít,Vít cảm biến M3 × 12 • đầu Ø5,1,Bắt trực tiếp vào trụ • lắp từ phía hai lỗ Ø7,-1.0,13.4,141.5,4.0,28.4,146.5,124.124
+E11,Cảm biến quang và vít,Vít cảm biến M3 × 12 • đầu Ø5,1,Bắt trực tiếp vào trụ • lắp từ phía hai lỗ Ø7,18.0,13.4,141.5,23.0,28.4,146.5,124.124
+F01,Tay đè,Bạc đạn 6900 • 10 × 22 × 6,1,Một bạc phía tay đè • các vòng và mặt chắn minh họa,-30.0,-11.0,124.0,-24.0,11.0,146.0,1772.16
+F04,Tay đè,"Đệm vòng trong Ø12,3 / 10,2 × 1",1,Đệm cách giữa phe và vòng trong của 6900,-24.0,-6.15,128.85,-23.0,6.15,141.15,37.11
+F05,Tay đè,"Đệm vòng trong Ø12,3 / 10,2 × 1",1,Đệm cách giữa phe và vòng trong của 6900,-31.0,-6.15,128.85,-30.0,6.15,141.15,37.11
+F06,Tay đè,Trục phụ trơn Ø10 × 60,1,"Giữ hai rãnh phe • nối dài đuôi trơn 6 mm • nhô 0,9 mm khỏi moay-ơ",-42.0,-5.0,130.0,18.0,5.0,140.0,4698.842
+F07,Tay đè,"Đĩa in 3D • R16 × 2,8 • cung 40°",1,"Cung và moay-ơ chung mặt bàn • lỗ Ø10,2 • ô tán 2,7 × 5,8",9.6,-12.5,127.0,19.3,11.646,150.89,1487.317
+F08,Tay đè,Vít tay nối M3 × 8,1,Vặn xuyên qua tán F14 và tỳ trực tiếp vào trục Ø10,-44.05,1.316,119.889,-38.55,10.272,131.245,111.445
+F09,Tay đè,Tay nối 130 • thân phẳng 20 × 8,1,"Tâm 130 mm • lỗ Ø10,1 và Ø8 • tai giữ tán M3 • thân dày 8 mm",-44.45,-122.583,60.0,-34.0,11.793,146.0,22729.131
+F10,Tay đè,Phe ngoài Ø10 • phía tay đè,1,"DIN 471 A10 × 1 • hình bao lắp minh họa • lỗ kìm Ø1,5",-32.15,-6.475,128.4,-31.15,6.475,142.61,63.097
+F11,Tay đè,Vít lục giác đầu trụ M3 × 8,1,"Đầu Ø5,5 • khóa 2,5 • siết từ bên hông qua tán F13 đến khi đầu ren tỳ vào trục Ø10",13.65,-16.0,132.25,19.15,-5.0,137.75,111.445
+F12,Tay đè,Phe ngoài Ø10 • phía cảm biến,1,"DIN 471 A10 × 1 • hình bao lắp minh họa • lỗ kìm Ø1,5",-22.85,-6.475,128.4,-21.85,6.475,142.61,63.097
+F13,Tay đè,Tán lục giác M3 • DIN 934,1,"Ngang 5,5 • dày 2,4 • nhô 2,48 khỏi mặt đĩa để giữ bằng tay",13.225,-9.15,132.25,19.575,-6.75,137.75,44.458
+F14,Tay đè,Tán tay nối M3,1,"Lắp từ phía tay đè • ngang 5,5 × dày 2,4",-44.475,1.036,125.774,-38.125,6.914,130.456,44.458
+G01,Trục trơn Ø8,Trục trơn Ø8 × 131,1,Trơn suốt • lắp vào tay F09 8 mm • nhô 123 mm • chưa chốt dung sai giữ trục,-165.0,-116.583,66.0,-34.0,-108.583,74.0,6584.778
+H01,Đĩa phía trụ,"Đĩa 4 cánh dày 3,2 • cổ rộng 25",1,"Cao 26 từ đế • đầu rộng 39 • bo chân R2,4 • gờ Ø77 • bầu Ø24 • 4 tán âm và vít trí M3 × 5",-83.5,-37.262,135.738,-48.5,37.262,210.262,43701.532
+H02,Đĩa phía trụ,Mica Ø230 × 3 • 8 ô,1,DXF 01 • dày giả định,-48.5,-115.0,58.0,-45.5,115.0,288.0,60919.427
+H03,Đĩa phía trụ,Vít M3 × 8 đầu thấp,1,Mũ vít phía mica • mút ren ngang mặt đế,-53.5,21.2,170.2,-43.5,26.8,175.8,101.652
+H04,Đĩa phía trụ,Vít M3 × 8 đầu thấp,1,Mũ vít phía mica • mút ren ngang mặt đế,-53.5,-26.8,170.2,-43.5,-21.2,175.8,101.652
+H05,Đĩa phía trụ,Vít M3 × 8 đầu thấp,1,Mũ vít phía mica • mút ren ngang mặt đế,-53.5,-2.8,146.2,-43.5,2.8,151.8,101.652
+H06,Đĩa phía trụ,Vít M3 × 8 đầu thấp,1,Mũ vít phía mica • mút ren ngang mặt đế,-53.5,-2.8,194.2,-43.5,2.8,199.8,101.652
+H07,Đĩa phía trụ,"Tán M3 âm 0,4",1,"Ngang 5,5 • dày 2,4 • hốc 5,8 sâu 2,8 mở về lõi",-53.1,20.825,170.25,-50.7,27.175,175.75,45.909
+H08,Đĩa phía trụ,"Tán M3 âm 0,4",1,"Ngang 5,5 • dày 2,4 • hốc 5,8 sâu 2,8 mở về lõi",-53.1,-27.175,170.25,-50.7,-20.825,175.75,45.909
+H09,Đĩa phía trụ,"Tán M3 âm 0,4",1,"Ngang 5,5 • dày 2,4 • hốc 5,8 sâu 2,8 mở về lõi",-53.1,-3.175,146.25,-50.7,3.175,151.75,45.909
+H10,Đĩa phía trụ,"Tán M3 âm 0,4",1,"Ngang 5,5 • dày 2,4 • hốc 5,8 sâu 2,8 mở về lõi",-53.1,-3.175,194.25,-50.7,3.175,199.75,45.909
+H11,Đĩa phía trụ,Tán M3 khóa trục Ø12,1,"Ngang 5,5 • dày 2,4 • luồn từ đầu bầu • nằm sâu 1,82",-81.675,-10.15,170.25,-75.325,-7.75,175.75,45.909
+H12,Đĩa phía trụ,Vít trí M3 × 5 đầu bằng,1,"Không đầu • lục giác 1,5 • tỳ trục chính Ø12 • chìm 1 mm tại tâm",-80.0,-11.0,171.5,-77.0,-6.0,174.5,32.03
+J01,Đĩa phía ngoài,Đĩa Ø64 • 4 tán âm và hốc M12,1,"Dày 15,2 • hốc M12 quay về mica • 4 hốc 5,8 sâu 2,8 phía lõi • lỗ Ø3,2 trên Ø48",-148.5,-32.0,141.0,-133.3,32.0,205.0,44268.702
+J02,Đĩa phía ngoài,Mica Ø230 × 3 • 8 ô,1,DXF 01 • dày giả định,-151.5,-115.0,58.0,-148.5,115.0,288.0,60919.427
+J03,Đĩa phía ngoài,Vít M3 × 18 đầu thấp,1,"Mũ vít phía mica • mút ren chìm 0,2",-153.5,21.2,170.2,-133.5,26.8,175.8,172.338
+J04,Đĩa phía ngoài,Vít M3 × 18 đầu thấp,1,"Mũ vít phía mica • mút ren chìm 0,2",-153.5,-26.8,170.2,-133.5,-21.2,175.8,172.338
+J05,Đĩa phía ngoài,Vít M3 × 18 đầu thấp,1,"Mũ vít phía mica • mút ren chìm 0,2",-153.5,-2.8,194.2,-133.5,2.8,199.8,172.338
+J06,Đĩa phía ngoài,Vít M3 × 18 đầu thấp,1,"Mũ vít phía mica • mút ren chìm 0,2",-153.5,-2.8,146.2,-133.5,2.8,151.8,172.338
+J07,Đĩa phía ngoài,"Tán M3 âm 0,4",1,"Ngang 5,5 • dày 2,4 • hốc 5,8 sâu 2,8 mở về lõi",-136.1,20.825,170.25,-133.7,27.175,175.75,45.909
+J08,Đĩa phía ngoài,"Tán M3 âm 0,4",1,"Ngang 5,5 • dày 2,4 • hốc 5,8 sâu 2,8 mở về lõi",-136.1,-27.175,170.25,-133.7,-20.825,175.75,45.909
+J09,Đĩa phía ngoài,"Tán M3 âm 0,4",1,"Ngang 5,5 • dày 2,4 • hốc 5,8 sâu 2,8 mở về lõi",-136.1,-3.175,194.25,-133.7,3.175,199.75,45.909
+J10,Đĩa phía ngoài,"Tán M3 âm 0,4",1,"Ngang 5,5 • dày 2,4 • hốc 5,8 sâu 2,8 mở về lõi",-136.1,-3.175,146.25,-133.7,3.175,151.75,45.909
+K02,Tán M12,"Tán lục giác M12 × 1,75",1,Ngang 19 • dày 10 • bao ren • mica J02 giữ tán trong hốc J01,-148.3,-10.97,163.5,-138.3,10.97,182.5,1995.378
+L01,Vật liệu mẫu,Lõi giấy Ø75 / 81 × 100,1,"Giả định vách 3, rộng 100",-148.5,-40.5,132.5,-48.5,40.5,213.5,73513.268
+L02,Vật liệu mẫu,Cuộn tag Ø148 × 96,1,Minh họa • rộng 96,-146.5,-74.0,99.0,-50.5,74.0,247.0,1156834.946
